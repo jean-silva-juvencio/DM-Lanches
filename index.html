@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>DM Lanches Delivery | Os melhores lanches de Manaus</title>
+    <meta name="description" content="Delivery de lanches em Manaus. X-Salada, X-Bacon, pizzas, porções e combos. Entregamos no Novo Aleixo e região. Peça já pelo WhatsApp!">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fef8e7;
+            color: #2d2d2d;
+            overflow-x: hidden;
+        }
+        
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            50% {
+                transform: scale(1.02);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* Header com imagem de hambúrguer */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ecc88b 0%, #e6b17e 100%);
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600') center/cover;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .logo-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+            color: #fff;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 30px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid #fff;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            backdrop-filter: blur(5px);
+            color: #fff;
+        }
+        
+        .horario-destaque {
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 12px 25px;
+            display: inline-block;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.5);
+            animation: pulse 2s ease-in-out infinite;
+            color: #fff;
+            backdrop-filter: blur(5px);
+        }
+        
+        .horario-destaque i {
+            color: #fff;
+            margin-right: 8px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: #fff;
+            color: #f3a712;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .btn-whatsapp {
+            background: #25d366;
+            color: #fff;
+        }
+        
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+        }
+        
+        .btn-mapa {
+            background: transparent;
+            border: 2px solid #f3a712;
+            color: #f3a712;
+            background: #fff;
+        }
+        
+        .btn-mapa:hover {
+            background: #f3a712;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        
+        /* Seções */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #f3a712;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1rem;
+        }
+        
+        /* Categorias */
+        .categoria-titulo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 50px 0 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f3a712;
+            display: inline-block;
+            color: #2d2d2d;
+        }
+        
+        .categoria-titulo i {
+            margin-right: 10px;
+            color: #f3a712;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        
+        .menu-item {
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid #f0e0c0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: #f3a712;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .menu-item-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2d2d2d;
+        }
+        
+        .menu-item-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #f3a712;
+        }
+        
+        .menu-item-desc {
+            color: #888;
+            font-size: 0.75rem;
+            margin-top: 8px;
+        }
+        
+        /* Cards de informação */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .info-card {
+            text-align: center;
+            padding: 30px;
+            background: #fff;
+            border-radius: 20px;
+            border: 1px solid #f0e0c0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: #f3a712;
+        }
+        
+        .info-card i {
+            font-size: 2.5rem;
+            color: #f3a712;
+            margin-bottom: 15px;
+        }
+        
+        .info-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            color: #2d2d2d;
+        }
+        
+        .info-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .whatsapp-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #f0f0f0;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #25d366;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .whatsapp-link:hover {
+            background: #25d366;
+            color: #fff;
+            transform: scale(1.02);
+        }
+        
+        /* Mapa */
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #f0e0c0;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+        }
+        
+        /* Galeria de imagens */
+        .gallery-section {
+            margin: 40px 0;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #f0e0c0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 220px;
+                justify-content: center;
+            }
+            .categoria-titulo {
+                font-size: 1.4rem;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background: #2d2d2d;
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid #f3a712;
+        }
+        
+        footer p {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .assinatura {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+        
+        .assinatura a {
+            color: #f3a712;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .assinatura a:hover {
+            color: #ffcc66;
+        }
+        
+        /* Whatsapp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="hero-content">
+        <div class="logo-icon">
+            <i class="fas fa-hamburger"></i>
+        </div>
+        <div class="hero-badge">
+            <i class="fas fa-motorcycle"></i> ENTREGA RÁPIDA
+        </div>
+        <h1>DM Lanches<br>Delivery</h1>
+        <p>Os melhores lanches de Manaus, entregues no conforto da sua casa</p>
+        <div class="btn-group">
+            <a href="#cardapio" class="btn btn-primary">📋 VER CARDÁPIO</a>
+            <a href="https://wa.me/5592993192321" class="btn btn-whatsapp" target="_blank">💬 FAZER PEDIDO</a>
+        </div>
+        <div class="horario-destaque">
+            <i class="fas fa-clock"></i>
+            <span>🕐 SEG, QUA, QUI, SEX, SÁB, DOM • 18h ÀS 23h</span>
+        </div>
+        <div class="horario-destaque" style="margin-top: 10px; animation: none;">
+            <i class="fas fa-ban"></i>
+            <span>🚫 TERÇA-FEIRA • FECHADO</span>
+        </div>
+    </div>
+</div>
+
+<!-- CARDÁPIO -->
+<div id="cardapio" class="section">
+    <h2 class="section-title">Nosso Cardápio</h2>
+    <p class="section-subtitle">Sabor e qualidade que conquistam</p>
+    
+    <div style="text-align: center;">
+        <div class="categoria-titulo"><i class="fas fa-hamburger"></i> LANCHES</div>
+    </div>
+    <div class="menu-grid" id="lanchesGrid"></div>
+    
+    <div style="text-align: center;">
+        <div class="categoria-titulo"><i class="fas fa-pizza-slice"></i> PIZZAS & KIKÃO</div>
+    </div>
+    <div class="menu-grid" id="pizzasGrid"></div>
+    
+    <div style="text-align: center;">
+        <div class="categoria-titulo"><i class="fas fa-gift"></i> COMBOS ESPECIAIS</div>
+    </div>
+    <div class="menu-grid" id="combosGrid"></div>
+    
+    <div style="text-align: center;">
+        <div class="categoria-titulo"><i class="fas fa-french-fries"></i> PORÇÕES</div>
+    </div>
+    <div class="menu-grid" id="porcoesGrid"></div>
+    
+    <div style="text-align: center;">
+        <div class="categoria-titulo"><i class="fas fa-star"></i> ARTESANAL</div>
+    </div>
+    <div class="menu-grid" id="artesanalGrid"></div>
+</div>
+
+<!-- GALERIA DE IMAGENS -->
+<div class="section gallery-section">
+    <h2 class="section-title">Delícias que Preparamos</h2>
+    <p class="section-subtitle">Veja um pouco do nosso sabor</p>
+    
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Hambúrguer delicioso">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza saborosa">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=500" alt="Batata frita crocante">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=500" alt="X-Bacon completo">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1548369937-47519962c11a?w=500" alt="Porção especial">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500" alt="Pizza de pepperoni">
+        </div>
+    </div>
+</div>
+
+<!-- INFORMAÇÕES -->
+<div class="section">
+    <h2 class="section-title">Informações</h2>
+    <div class="info-grid">
+        <div class="info-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Localização</h3>
+            <p>Rua Boninas, 75 - Novo Aleixo<br>Manaus - AM</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-phone-alt"></i>
+            <h3>WhatsApp</h3>
+            <div class="whatsapp-group">
+                <a href="https://wa.me/5592993192321" class="whatsapp-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> (92) 99319-2321
+                </a>
+                <a href="https://wa.me/5592995124958" class="whatsapp-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> (92) 99512-4958
+                </a>
+            </div>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-credit-card"></i>
+            <h3>Pagamento</h3>
+            <p>Dinheiro • Pix • Cartão</p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">Aceitamos todas as formas</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-motorcycle"></i>
+            <h3>Entrega</h3>
+            <p>Delivery para Novo Aleixo e região</p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">Consulte taxa de entrega</p>
+        </div>
+    </div>
+</div>
+
+<!-- MAPA -->
+<div class="section">
+    <h2 class="section-title">Onde Estamos</h2>
+    <p class="section-subtitle">Venha nos visitar ou peça pelo delivery</p>
+    
+    <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.123456789!2d-60.0234!3d-3.0911!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwMDUnMjguMCJTIDYwwrAwMic0MC4yIlc!5e0!3m2!1spt-BR!2sbr!4v1234567890" 
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    
+    <div style="text-align: center;">
+        <a href="https://maps.app.goo.gl/EYVF5871eu6N9KHK8" class="btn btn-mapa" target="_blank">
+            📍 COMO CHEGAR
+        </a>
+    </div>
+</div>
+
+<!-- FOOTER COM ASSINATURA -->
+<footer>
+    <div class="logo-icon" style="font-size: 2rem; margin-bottom: 15px; color: #f3a712;">
+        <i class="fas fa-hamburger"></i>
+    </div>
+    <p>DM Lanches Delivery</p>
+    <p style="font-size: 0.85rem;">Sabor que conquista, entrega que surpreende</p>
+    <div class="assinatura">
+        🌐 Desenvolvido por <a href="#" target="_blank">Jean Silva</a> | Tecnologia a serviço do sabor
+    </div>
+    <p style="margin-top: 20px; font-size: 0.75rem;">© 2026 - Todos os direitos reservados</p>
+</footer>
+
+<a href="https://wa.me/5592993192321" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+    // CARDÁPIO COMPLETO DM LANCHES DELIVERY
+    const cardapio = {
+        lanches: [
+            { nome: "X-Salada", preco: "9,00" },
+            { nome: "Artesanal", preco: "15,00" },
+            { nome: "X-Bacon", preco: "12,00" },
+            { nome: "X-Calabresa", preco: "10,00" },
+            { nome: "X-Burguer", preco: "8,00" },
+            { nome: "Ki-Karne", preco: "15,00" },
+            { nome: "Misto", preco: "6,00" },
+            { nome: "Mini Pizza", preco: "6,00" }
+        ],
+        pizzas: [
+            { nome: "Kikão", preco: "6,00" },
+            { nome: "Pizza M", preco: "25,00" },
+            { nome: "Pizza G", preco: "35,00" }
+        ],
+        combos: [
+            { nome: "3 X-Salada", preco: "20,00" },
+            { nome: "3 X-Salada + Refri", preco: "25,00" },
+            { nome: "4 X-Salada + Refri", preco: "37,00" },
+            { nome: "3 X-Salada + Refri + Batata", preco: "32,00" },
+            { nome: "1 X-Salada + Lata + Batata", preco: "20,00" },
+            { nome: "3 Kikão", preco: "18,00" },
+            { nome: "3 Kikão + Refri", preco: "25,00" },
+            { nome: "3 Kikão + Refri + Batata", preco: "32,00" },
+            { nome: "1 Pizza M + Refri", preco: "30,00" },
+            { nome: "1 Pizza G + Refri", preco: "40,00" },
+            { nome: "2 Pizzas M + Refri", preco: "55,00" },
+            { nome: "2 Pizzas G + Refri", preco: "75,00" }
+        ],
+        porcoes: [
+            { nome: "Batata G", preco: "10,00" },
+            { nome: "Tacacá G", preco: "20,00" }
+        ],
+        artesanal: [
+            { nome: "Artesanal Especial", desc: "Pão brioche, carne 120g, alface, tomate, cebola, presunto, queijo e ovo", preco: "15,00" }
+        ]
+    };
+    
+    function renderizarCardapio() {
+        const lanchesGrid = document.getElementById('lanchesGrid');
+        lanchesGrid.innerHTML = cardapio.lanches.map((item, index) => `
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name">${String(index + 1).padStart(2, '0')} - ${item.nome}</span>
+                    <span class="menu-item-price">R$ ${item.preco}</span>
+                </div>
+            </div>
+        `).join('');
+        
+        const pizzasGrid = document.getElementById('pizzasGrid');
+        pizzasGrid.innerHTML = cardapio.pizzas.map((item, index) => `
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name">${String(index + 9).padStart(2, '0')} - ${item.nome}</span>
+                    <span class="menu-item-price">R$ ${item.preco}</span>
+                </div>
+            </div>
+        `).join('');
+        
+        const combosGrid = document.getElementById('combosGrid');
+        combosGrid.innerHTML = cardapio.combos.map((item, index) => `
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name">${String(index + 12).padStart(2, '0')} - ${item.nome}</span>
+                    <span class="menu-item-price">R$ ${item.preco}</span>
+                </div>
+            </div>
+        `).join('');
+        
+        const porcoesGrid = document.getElementById('porcoesGrid');
+        porcoesGrid.innerHTML = cardapio.porcoes.map((item, index) => `
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name">${String(index + 24).padStart(2, '0')} - ${item.nome}</span>
+                    <span class="menu-item-price">R$ ${item.preco}</span>
+                </div>
+            </div>
+        `).join('');
+        
+        const artesanalGrid = document.getElementById('artesanalGrid');
+        artesanalGrid.innerHTML = cardapio.artesanal.map((item, index) => `
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name">${String(index + 26).padStart(2, '0')} - ${item.nome}</span>
+                    <span class="menu-item-price">R$ ${item.preco}</span>
+                </div>
+                <div class="menu-item-desc">${item.desc}</div>
+            </div>
+        `).join('');
+    }
+    
+    renderizarCardapio();
+    
+    // Scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+    
+    // Animação ao scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.section, .info-card, .menu-item, .gallery-item').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.6s ease';
+        observer.observe(el);
+    });
+</script>
+
+</body>
+</html>
